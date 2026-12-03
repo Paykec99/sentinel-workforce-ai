@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-cloud-engineer"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["botocore>=1.35,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--strict-markers -m 'not aws_live'"
+markers = ["unit: offline unit test", "aws_live: separately authorized AWS integration"]

@@ -1,0 +1,109 @@
+{
+  "SentinelBMASessionRole": {
+    "Trust": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "bedrock-mantle.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:SourceAccount": "<ACCOUNT_ID>"
+            },
+            "ArnLike": {
+              "aws:SourceArn": "arn:aws:bedrock-mantle:us-east-1:<ACCOUNT_ID>:*"
+            }
+          }
+        }
+      ]
+    },
+    "Permissions": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-mantle:CreateInference"
+          ],
+          "Resource": "arn:aws:bedrock-mantle:us-east-1:<ACCOUNT_ID>:project/default",
+          "Condition": {
+            "StringEquals": {
+              "bedrock-mantle:Model": "openai.gpt-5.6-luna"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "SentinelBMAClientRole": {
+    "Trust": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::<ACCOUNT_ID>:role/aws-reserved/sso.amazonaws.com/eu-central-1/AWSReservedSSO_AWSAdministratorAccess_<SSO_SUFFIX>"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "Permissions": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-mantle:CreateAgentSession",
+            "bedrock-mantle:GetAgentSession",
+            "bedrock-mantle:CreateAgentSessionEvent",
+            "bedrock-mantle:ListAgentSessionEvents",
+            "bedrock-mantle:ListAgentSessionItems",
+            "bedrock-mantle:DeleteAgentSession"
+          ],
+          "Resource": "arn:aws:bedrock-mantle:us-east-1:<ACCOUNT_ID>:project/default"
+        },
+        {
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "arn:aws:iam::<ACCOUNT_ID>:role/SentinelBMASessionRole",
+          "Condition": {
+            "StringEquals": {
+              "iam:PassedToService": "bedrock-mantle.amazonaws.com"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "SentinelBMAConnectionRole": {
+    "Trust": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::<ACCOUNT_ID>:role/aws-reserved/sso.amazonaws.com/eu-central-1/AWSReservedSSO_AWSAdministratorAccess_<SSO_SUFFIX>"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "Permissions": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "bedrock-mantle:RegisterEnvironment",
+            "bedrock-mantle:ConnectEnvironment"
+          ],
+          "Resource": "arn:aws:bedrock-mantle:us-east-1:<ACCOUNT_ID>:project/default"
+        }
+      ]
+    }
+  }
+}
